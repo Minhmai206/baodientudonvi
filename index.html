@@ -20,6 +20,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
   <script src="firebase-init.js"></script>
+  <script src="app-config.js"></script>
 
   <!-- =========================================================
        ICON FONT
@@ -341,6 +342,17 @@
 
   <div class="container">
 
+    <section class="daily-home" aria-labelledby="dailyHomeTitle">
+      <div class="daily-home-heading">
+        <div>
+          <span class="section-kicker">CẬP NHẬT HẰNG NGÀY</span>
+          <h2 id="dailyHomeTitle">Bản tin theo ngày</h2>
+        </div>
+        <a id="dailyHomeLink" class="daily-home-link" href="daily.html">Xem bản tin đầy đủ</a>
+      </div>
+      <p id="dailyHomeStatus" class="daily-home-status" role="status" aria-live="polite">Đang tải bản tin...</p>
+      <div id="dailyHomePreview" class="daily-home-grid"></div>
+    </section>
 
     <!-- =====================================================
          TIÊU ĐỀ KHU VỰC TIN
@@ -674,6 +686,7 @@
 ========================================================== -->
 
 <script src="app.js"></script>
+<script src="daily-news.js"></script>
 
 
 <!-- =========================================================
@@ -893,17 +906,3 @@ function clearSearchBox() {
 
   }
 
-
-  if (clearSearch) {
-
-    clearSearch.style.display = "none";
-
-  }
-
-}
-
-</script>
-
-</body>
-</html>
-```
