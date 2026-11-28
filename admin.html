@@ -8,6 +8,9 @@
   <!-- Firebase SDK -->
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="firebase-init.js"></script>
+  <script src="app-config.js"></script>
 </head>
 <body>
   <header class="top-header">
@@ -22,7 +25,29 @@
     </div>
   </header>
 
+  <p id="adminAuthStatus" class="container" role="status" aria-live="polite"></p>
   <div class="container">
+    <button class="btn btn-secondary" type="button" id="adminLogout">Đăng xuất</button>
+  </div>
+  <main id="adminApp" hidden>
+  <div class="container">
+    <section class="daily-admin">
+      <h2>Bản tin theo ngày</h2>
+      <p>Tự động lấy một tin thế giới, một tin trong nước và một tin thể thao. Tin đơn vị là tùy chọn.</p>
+      <label for="dailyDate">Ngày đăng</label>
+      <input type="date" id="dailyDate">
+      <div class="daily-admin-actions">
+        <button class="btn" type="button" id="refreshDailyNews">Tự động cập nhật &amp; đăng</button>
+        <button class="btn btn-secondary" type="button" id="saveDailyNews">Lưu / đăng bản tin</button>
+      </div>
+      <p id="dailyAdminStatus" role="status" aria-live="polite"></p>
+      <div id="dailyAdminPreview"></div>
+      <h3>Tin đơn vị (không bắt buộc)</h3>
+      <input type="text" id="unitNewsTitle" placeholder="Tiêu đề tin đơn vị">
+      <textarea id="unitNewsBody" placeholder="Nội dung tin đơn vị"></textarea>
+      <textarea id="unitNewsImages" placeholder="Link ảnh (mỗi dòng một link)"></textarea>
+    </section>
+
     <h2>Soạn bài mới</h2>
     <input type="text" id="newTitle" placeholder="Tiêu đề bài báo">
     <input type="text" id="newImage" placeholder="URL ảnh minh họa (hoặc để trống)">
@@ -42,8 +67,11 @@
     <h2>Danh sách bài viết</h2>
     <div id="adminList"></div>
   </div>
+  </main>
 
   <script src="app.js"></script>
+  <script src="admin-auth.js"></script>
+  <script src="daily-news.js"></script>
   <script> showAdminArticles("adminList"); </script>
 </body>
 </html>
