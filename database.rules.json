@@ -1,0 +1,13 @@
+{
+  "rules": {
+    ".read": true,
+    "articles": {
+      ".write": "auth != null && auth.uid === 'pMnYUU9bjLd7VCi2NoEiTeCBPLn2'"
+    },
+    "dailyNews": {
+      "$date": {
+        ".write": "auth != null && auth.uid === 'pMnYUU9bjLd7VCi2NoEiTeCBPLn2'"
+      }
+    }
+  }
+}

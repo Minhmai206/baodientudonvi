@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Bản tin theo ngày</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+  <script src="firebase-init.js"></script>
+  <script src="app-config.js"></script>
+</head>
+<body>
+  <header class="top-header">
+    <div class="header-main">
+      <div class="container header-content">
+        <a href="index.html" class="brand">
+          <div class="brand-emblem"><span class="emblem-star">★</span></div>
+          <div class="brand-text">
+            <div class="brand-small">Đại Đội 12, Tiểu Đoàn 3, Trung Đoàn 143</div>
+            <div class="brand-title">Sư Đoàn 315, QK5</div>
+          </div>
+        </a>
+        <a href="index.html" class="admin-button">Trang chủ</a>
+      </div>
+    </div>
+  </header>
+  <main class="container daily-page">
+    <div class="section-heading">
+      <div><span class="section-kicker">CẬP NHẬT HẰNG NGÀY</span><h1>Bản tin theo ngày</h1></div>
+      <div class="section-line"></div>
+    </div>
+    <label for="dailyViewDate">Chọn ngày</label>
+    <input type="date" id="dailyViewDate">
+    <p id="dailyViewStatus" role="status" aria-live="polite"></p>
+    <div id="dailyNewsContent"></div>
+  </main>
+  <script src="app.js"></script>
+  <script src="daily-news.js"></script>
+</body>
+</html>
