@@ -1,17 +1,3 @@
-// Firebase setup
-const firebaseConfig = {
-    apiKey: "AIzaSyDny-4u4KzM0t-8kP7Xj1pS1h8m9W1F1j0", // Thay bằng apiKey thật của bạn
-    authDomain: "baoquandoi-aa603.firebaseapp.com",
-    databaseURL: "https://baoquandoi-aa603-default-rtdb.asia-southeast1.firebasedatabase.app",
-    projectId: "baoquandoi-aa603",
-    storageBucket: "baoquandoi-aa603.appspot.com",
-    messagingSenderId: "1234567890", // Thay bằng messagingSenderId thật
-    appId: "1:1234567890:web:abc123" // Thay bằng appId thật
-  };
-  
-  firebase.initializeApp(firebaseConfig);
-  const db = firebase.database();
-  
   // Get articles (realtime)
   async function getArticles() {
     try {
@@ -222,12 +208,10 @@ const firebaseConfig = {
     return escapeHtml(text).replace(/\n/g, "<br>");
   }
   function filterByCategory(category) {
-    document.getElementById("categoryFilter").value = category;
+    const categoryFilter = document.getElementById("categoryFilter");
+    const newsGrid = document.getElementById("news-grid");
+    if (!categoryFilter || !newsGrid) return;
+    categoryFilter.value = category;
     filterArticles();
-    document.getElementById("news-grid").scrollIntoView({behavior: "smooth"});
+    newsGrid.scrollIntoView({behavior: "smooth"});
   }
-    document.getElementById("categoryFilter").value = category;
-    filterArticles();
-    
-    // Cuộn mượt đến phần lưới tin tức
-    document.getElementById("news-grid").scrollIntoView({ behavior: "smooth" });
