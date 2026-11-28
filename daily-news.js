@@ -319,6 +319,21 @@
     }
   }
 
+  async function loadHomeEdition() {
+    const date = localDateString(new Date());
+    const preview = document.getElementById("dailyHomePreview");
+    const link = document.getElementById("dailyHomeLink");
+    setStatus("dailyHomeStatus", "Đang tải bản tin...", false);
+    if (link) link.href = `daily.html?date=${encodeURIComponent(date)}`;
+    try {
+      const edition = await readEdition(date);
+      renderEdition(edition, preview);
+      setStatus("dailyHomeStatus", `Bản tin ngày ${new Date(`${date}T00:00:00`).toLocaleDateString("vi-VN")}`, false);
+    } catch (error) {
+      setStatus("dailyHomeStatus", `Không thể tải bản tin: ${error.message}`, true);
+    }
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     const adminDate = document.getElementById("dailyDate");
     if (adminDate) {
@@ -335,6 +350,10 @@
       viewDate.value = isValidDate(requestedDate || "") ? requestedDate : localDateString(new Date());
       viewDate.addEventListener("change", loadPublicEdition);
       loadPublicEdition();
+    }
+
+    if (document.getElementById("dailyHomePreview")) {
+      loadHomeEdition();
     }
   });
 })();
