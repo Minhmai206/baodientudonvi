@@ -5,6 +5,11 @@
   <title>Đăng nhập</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="style.css">
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="firebase-init.js"></script>
+  <script src="app-config.js"></script>
   <style>
     .login-container { max-width:400px; margin:100px auto; padding:30px; background:#fff; border-radius:10px; box-shadow:0 4px 20px rgba(0,0,0,0.1); }
     h2 { color:#c8102e; text-align:center; margin-bottom:20px; }
@@ -17,29 +22,34 @@
 <body>
   <div class="login-container">
     <h2>Đăng nhập</h2>
-    <input type="text" id="username" placeholder="Tên đăng nhập">
-    <input type="password" id="password" placeholder="Mật khẩu">
-    <button onclick="login()">Đăng nhập</button>
-    <p id="msg"></p>
+    <form id="loginForm">
+      <input type="email" id="username" placeholder="Email quản trị" autocomplete="username" required>
+      <input type="password" id="password" placeholder="Mật khẩu" autocomplete="current-password" required>
+      <button type="submit">Đăng nhập</button>
+      <p id="msg" role="status" aria-live="polite"></p>
+    </form>
   </div>
 
   <script>
-    function login() {
+    document.getElementById("loginForm").addEventListener("submit", async function (event) {
+      event.preventDefault();
       const user = document.getElementById("username").value.trim();
-      const pass = document.getElementById("password").value.trim();
+      const pass = document.getElementById("password").value;
       const msg = document.getElementById("msg");
-
-      // Tài khoản cứng (demo)
-      if (user === "admin" && pass === "admin123") {
-        localStorage.setItem("role", "admin");
+      msg.textContent = "Đang đăng nhập...";
+      try {
+        await firebase.auth().signInWithEmailAndPassword(user, pass);
         window.location.href = "admin.html";
-      } else if (user === "user" && pass === "user123") {
-        localStorage.setItem("role", "user");
-        window.location.href = "index.html";
-      } else {
-        msg.textContent = "Sai tên đăng nhập hoặc mật khẩu!";
+      } catch (error) {
+        if (error.code === "auth/invalid-credential" || error.code === "auth/wrong-password" || error.code === "auth/user-not-found") {
+          msg.textContent = "Email hoặc mật khẩu không đúng.";
+        } else if (error.code === "auth/too-many-requests") {
+          msg.textContent = "Đăng nhập bị tạm khóa do thử quá nhiều lần. Vui lòng thử lại sau.";
+        } else {
+          msg.textContent = `Không thể đăng nhập: ${error.message}`;
+        }
       }
-    }
+    });
   </script>
 </body>
 </html>
