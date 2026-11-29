@@ -171,6 +171,16 @@
           <span>Bản tin theo ngày</span>
         </a>
 
+        <a href="daily.html?period=weekly" class="nav-link">
+          <i class="fa-solid fa-calendar-week"></i>
+          <span>Bản tin tuần</span>
+        </a>
+
+        <a href="daily.html?period=monthly" class="nav-link">
+          <i class="fa-solid fa-calendar-days"></i>
+          <span>Bản tin tháng</span>
+        </a>
+
         <a href="#"
            class="nav-link"
            onclick="filterByCategory('Tin thế giới'); return false;">
@@ -906,3 +916,17 @@ function clearSearchBox() {
 
   }
 
+
+  if (clearSearch) {
+
+    clearSearch.style.display = "none";
+
+  }
+
+}
+
+</script>
+
+</body>
+</html>
+```
