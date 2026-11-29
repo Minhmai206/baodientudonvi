@@ -8,6 +8,13 @@
       "$date": {
         ".write": "auth != null && auth.uid === 'pMnYUU9bjLd7VCi2NoEiTeCBPLn2'"
       }
+    },
+    "newsEditions": {
+      "$period": {
+        "$key": {
+          ".write": "auth != null && auth.uid === 'pMnYUU9bjLd7VCi2NoEiTeCBPLn2'"
+        }
+      }
     }
   }
 }
