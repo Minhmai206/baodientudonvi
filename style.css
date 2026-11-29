@@ -35,6 +35,7 @@ html {
 
 
 body {
+  margin: 0;
   font-family:
     "Be Vietnam Pro",
     system-ui,
@@ -146,6 +147,8 @@ a {
 .container {
 
   width: 100%;
+
+  box-sizing: border-box;
 
   max-width: var(--container);
 
@@ -2471,7 +2474,7 @@ textarea {
   }
 
 
-  .admin-button {
+  .nav-inner > .admin-button {
 
     width:
       100%;
@@ -2992,6 +2995,26 @@ textarea {
   resize: vertical;
 }
 
+.digest-date-range {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.digest-admin-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.daily-admin h4 {
+  margin-top: 20px;
+  color: var(--red);
+}
+
 .daily-admin-actions {
   display: flex;
   gap: 10px;
@@ -3024,8 +3047,110 @@ textarea {
   font-size: 1.8rem;
 }
 
+.daily-news-card,
+.digest-archive-card {
+  text-align: left;
+  letter-spacing: normal;
+  word-spacing: normal;
+}
+
+.daily-news-card h2,
+.daily-news-card h3,
+.daily-news-card p,
+.digest-archive-card h2,
+.digest-archive-card p {
+  letter-spacing: normal;
+  word-spacing: normal;
+}
+
 .daily-news-card p {
   white-space: pre-line;
+}
+
+.daily-summary {
+  display: -webkit-box;
+  max-width: 72ch;
+  overflow: hidden;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-height: 1.7;
+}
+
+.digest-story + .digest-story {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+.edition-period-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.edition-period-tabs .btn {
+  width: auto;
+  flex: 1 1 0;
+}
+
+.edition-period-tabs .active {
+  background: var(--red);
+  color: var(--white);
+}
+
+.digest-archive-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.digest-archive-card {
+  display: block;
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--red);
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+  color: var(--text);
+  text-decoration: none;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.digest-archive-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+}
+
+.digest-archive-card h2 {
+  margin-bottom: 8px;
+  color: var(--red);
+  font-family: "Merriweather", Georgia, serif;
+  font-size: 1.9rem;
+}
+
+.digest-archive-card p {
+  color: var(--text-light);
+  font-size: 1.4rem;
+}
+
+.digest-archive-action {
+  display: inline-block;
+  margin-top: 14px;
+  color: var(--red);
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.digest-archive-back {
+  display: inline-block;
+  margin: 0 0 16px;
+  color: var(--red);
+  font-weight: 700;
+  text-decoration: none;
 }
 
 .daily-source {
@@ -3131,6 +3256,16 @@ textarea {
 
   .daily-admin-actions .btn {
     width: 100%;
+  }
+
+  .digest-date-range {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .digest-admin-row {
+    align-items: stretch;
+    flex-direction: column;
   }
 }
 ```
