@@ -2,9 +2,12 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <title>Bản tin theo ngày</title>
+  <title>Bản tin tổng hợp</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Merriweather:wght@400;700;900&display=swap" rel="stylesheet">
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
   <script src="firebase-init.js"></script>
@@ -27,11 +30,19 @@
   </header>
   <main class="container daily-page">
     <div class="section-heading">
-      <div><span class="section-kicker">CẬP NHẬT HẰNG NGÀY</span><h1>Bản tin theo ngày</h1></div>
+      <div><span class="section-kicker">BẢN TIN TỔNG HỢP</span><h1 id="dailyPageTitle">Bản tin theo ngày</h1></div>
       <div class="section-line"></div>
     </div>
-    <label for="dailyViewDate">Chọn ngày</label>
-    <input type="date" id="dailyViewDate">
+    <div class="edition-period-tabs" aria-label="Chọn kỳ bản tin">
+      <button class="btn btn-secondary" type="button" data-public-period="daily">Ngày</button>
+      <button class="btn btn-secondary" type="button" data-public-period="weekly">Tuần</button>
+      <button class="btn btn-secondary" type="button" data-public-period="monthly">Tháng</button>
+    </div>
+    <a class="digest-archive-back" id="digestArchiveBack" href="daily.html" hidden>← Trở về danh sách kỳ</a>
+    <div id="publicDailyControls">
+      <label for="dailyViewDate">Chọn ngày</label>
+      <input type="date" id="dailyViewDate">
+    </div>
     <p id="dailyViewStatus" role="status" aria-live="polite"></p>
     <div id="dailyNewsContent"></div>
   </main>
