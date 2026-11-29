@@ -5,6 +5,9 @@
   <title>Admin – Báo Quân đội nhân dân</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Merriweather:wght@400;700;900&display=swap" rel="stylesheet">
   <!-- Firebase SDK -->
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
@@ -46,6 +49,29 @@
       <input type="text" id="unitNewsTitle" placeholder="Tiêu đề tin đơn vị">
       <textarea id="unitNewsBody" placeholder="Nội dung tin đơn vị"></textarea>
       <textarea id="unitNewsImages" placeholder="Link ảnh (mỗi dòng một link)"></textarea>
+    </section>
+
+    <section class="daily-admin">
+      <h2>Bản tin tổng hợp tuần / tháng</h2>
+      <p>Chọn khoảng ngày bất kỳ rồi chọn loại bản tin. Mỗi mục gồm 2 tin trong khoảng đó; tin đã dùng ở bản tin tuần/tháng khác sẽ bị loại. Nếu RSS không còn đủ tin mới, hệ thống sẽ không đăng kỳ đó.</p>
+      <div class="digest-date-range">
+        <div>
+          <label for="digestStartDate">Từ ngày</label>
+          <input type="date" id="digestStartDate">
+        </div>
+        <div>
+          <label for="digestEndDate">Đến ngày</label>
+          <input type="date" id="digestEndDate">
+        </div>
+      </div>
+      <div class="daily-admin-actions">
+        <button class="btn" type="button" id="publishWeeklyDigest">Tạo &amp; đăng bản tin tuần</button>
+        <button class="btn" type="button" id="publishMonthlyDigest">Tạo &amp; đăng bản tin tháng</button>
+      </div>
+      <p id="digestAdminStatus" role="status" aria-live="polite"></p>
+      <div id="digestAdminPreview"></div>
+      <h3>Các kỳ đã đăng</h3>
+      <div id="digestAdminArchive"></div>
     </section>
 
     <h2>Soạn bài mới</h2>
